@@ -1223,6 +1223,193 @@ button {
 }
 
 /* ==========================================================================
+   Linked Sites & Services Grid
+   ========================================================================== */
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.sites-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.site-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.65rem;
+  height: 100%;
+}
+
+.site-card:hover {
+  transform: translateY(-3px);
+}
+
+.sites-grid.is-single .site-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  gap: 1.75rem;
+  align-items: center;
+  padding: clamp(1.5rem, 3.5vw, 2.1rem);
+  background:
+    radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%),
+    var(--bg-elevated);
+}
+
+.site-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.site-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.site-card-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-ring);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.site-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.site-title {
+  font-size: 1.24rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.site-title a:hover {
+  color: var(--accent);
+}
+
+.site-domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.site-desc {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.site-card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.sites-grid.is-single .site-card-foot {
+  margin-top: 0.25rem;
+  padding-top: 0;
+  border-top: 0;
+  justify-content: flex-start;
+}
+
+.site-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.site-visual-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.cluster-nodes {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.cluster-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.52rem 0.72rem;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.cluster-node-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cluster-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+.cluster-bar {
+  width: 64px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.cluster-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+}
+
+/* ==========================================================================
    Connect Banner & Footer
    ========================================================================== */
 .connect-banner {
@@ -1412,7 +1599,9 @@ button {
     padding: 0;
   }
 
-  .project-grid {
+  .project-grid,
+  .sites-grid,
+  .sites-grid.is-single .site-card {
     grid-template-columns: 1fr;
   }
 }
