@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="个人介绍和 GitHub 公开项目。">
+  <title>个人主页</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f7ff;
+      --ink: #151b34;
+      --muted: #46516b;
+      --accent: #2d43b2;
+      --line: #d1d9ee;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(100%, 76rem); margin-inline: auto; padding-inline: var(--gutter); }
+    .top, .bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .top { padding-block: 1.45rem; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 750; text-decoration: none; overflow-wrap: anywhere; }
+    .nav { display: flex; gap: clamp(1rem, 3vw, 2rem); flex-wrap: wrap; color: var(--muted); }
+    .nav a, .quiet-link { text-underline-offset: .25em; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .69fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3rem, 9vw, 7rem); }
+    h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(2.6rem, 6vw, 5.1rem); line-height: 1.08; letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.55rem); line-height: 1.2; }
+    h3 { font-size: 1.13rem; line-height: 1.45; }
+    .hero p { margin-top: 1.25rem; font-size: clamp(1rem, 2vw, 1.17rem); line-height: 1.85; color: var(--muted); max-width: 36rem; }
+    .actions { display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap; margin-top: 1.85rem; }
+    .button { display: inline-block; padding: .8rem 1.35rem; border-radius: .6rem; background: var(--accent); color: #fff; font-weight: 650; text-decoration: none; }
+    .button:hover { background: #23348e; }
+    .quiet-link { color: var(--accent); font-weight: 650; }
+    .portrait { display: grid; place-items: center; aspect-ratio: 5 / 4; margin: 0; border-radius: 1.3rem; overflow: hidden; background-color: #243783; background-image: linear-gradient(145deg, #101b57b3, #5269d257), linear-gradient(#9fb3ff38 1px, transparent 1px), linear-gradient(90deg, #9fb3ff38 1px, transparent 1px); background-size: auto, 1.75rem 1.75rem, 1.75rem 1.75rem; background-position: center; }
+    .portrait img, .mark { inline-size: 47%; aspect-ratio: 1; border-radius: 28%; }
+    .portrait img { display: block; object-fit: cover; border: .3rem solid #dce4ff; box-shadow: 0 1rem 3rem #0c174866; }
+    .mark { display: grid; place-items: center; color: #fff; background: #203376; border: 1px solid #b0beff; font: 600 clamp(2rem, 6vw, 4rem)/1 ui-monospace, Consolas, monospace; }
+    .projects { border-top: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 4rem) clamp(3rem, 8vw, 6rem); }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .7rem 1.25rem; margin-bottom: 1.3rem; }
+    .project-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+    .project { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1rem; align-items: start; padding: 1.2rem 1.35rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+    .project a { text-decoration-thickness: 1px; text-underline-offset: .22em; }
+    .project a:hover { color: var(--accent); }
+    .project p, .project-status { line-height: 1.65; color: var(--muted); }
+    .project p { grid-column: 1 / -1; }
+    .language { color: var(--muted); font-size: .875rem; }
+    .bottom { padding-block: 1.4rem 2rem; border-top: 1px solid var(--line); color: var(--muted); }
+    @media (max-width: 43rem) {
+      .hero { grid-template-columns: 1fr; }
+      .portrait { width: 100%; max-width: 30rem; aspect-ratio: 2 / 1; }
+      .portrait img, .mark { inline-size: 33%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap" id="top">
+    <div class="top">
+      <a class="brand" href="#top" id="brand">个人主页</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#about">关于我</a>
+        <a href="#projects">项目</a>
+        <a id="nav-github" hidden>GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="about" aria-labelledby="name">
+      <div>
+        <h1 id="name">你好，欢迎来访</h1>
+        <p id="bio">这里汇集了我的个人介绍和在 GitHub 上公开的项目。</p>
+        <div class="actions">
+          <a class="button" href="#projects">查看项目</a>
+          <a class="quiet-link" id="profile" hidden>访问 GitHub</a>
+        </div>
+      </div>
+      <figure class="portrait" aria-hidden="true">
+        <span class="mark" id="mark">&lt;/&gt;</span>
+        <img id="avatar" alt="" hidden>
+      </figure>
+    </section>
+    <section class="projects" id="projects" aria-labelledby="project-title">
+      <div class="section-head">
+        <h2 id="project-title">公开项目</h2>
+        <a class="quiet-link" id="all-projects" hidden>全部仓库</a>
+      </div>
+      <p class="project-status" id="project-status" role="status">连接 GitHub 账号后，这里会显示最近更新的公开项目。</p>
+      <ul class="project-list" id="project-list"></ul>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="bottom">
+      <span id="footer-name">个人主页</span>
+      <a class="quiet-link" href="#top">回到顶部</a>
+    </div>
+  </footer>
+  <script>
+    // 填写 GitHub 用户名可在本地预览账号内容。发布到默认 GitHub Pages 域名时可留空。
+    const githubUsername = '';
+    const pagesHost = /^([a-z\d-]+)\.github\.io$/i.exec(location.hostname);
+    const username = githubUsername.trim() || pagesHost?.[1] || '';
+    const byId = id => document.getElementById(id);
+
+    async function getPublicData(url) {
+      const response = await fetch(url, {
+        credentials: 'omit',
+        signal: AbortSignal.timeout(7000),
+      });
+      if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+      return response.json();
+    }
+
+    function showIdentity(displayName) {
+      byId('name').textContent = displayName;
+      byId('brand').textContent = displayName;
+      byId('footer-name').textContent = displayName;
+      document.title = `${displayName} · 个人主页`;
+    }
+
+    function addProject(repo, githubUrl) {
+      const item = document.createElement('li');
+      item.className = 'project';
+      const title = document.createElement('h3');
+      const link = document.createElement('a');
+      link.href = `${githubUrl}/${encodeURIComponent(repo.name)}`;
+      link.textContent = repo.name;
+      title.append(link);
+      item.append(title);
+      if (repo.language) {
+        const language = document.createElement('span');
+        language.className = 'language';
+        language.textContent = repo.language;
+        item.append(language);
+      }
+      if (repo.description) {
+        const description = document.createElement('p');
+        description.textContent = repo.description;
+        item.append(description);
+      }
+      byId('project-list').append(item);
+    }
+
+    if (/^[a-z\d-]{1,39}$/i.test(username)) {
+      const githubUrl = `https://github.com/${username}`;
+      const apiUrl = `https://api.github.com/users/${username}`;
+      const status = byId('project-status');
+      showIdentity(username);
+      byId('mark').textContent = username.slice(0, 2).toUpperCase();
+      for (const id of ['nav-github', 'profile', 'all-projects']) {
+        const anchor = byId(id);
+        anchor.href = id === 'all-projects' ? `${githubUrl}?tab=repositories` : githubUrl;
+        anchor.hidden = false;
+      }
+
+      getPublicData(apiUrl).then(profile => {
+        showIdentity(profile.name?.trim() || username);
+        if (profile.bio?.trim()) byId('bio').textContent = profile.bio;
+        if (profile.avatar_url?.startsWith('https://avatars.githubusercontent.com/')) {
+          const avatar = byId('avatar');
+          avatar.addEventListener('load', () => {
+            avatar.hidden = false;
+            byId('mark').hidden = true;
+          }, { once: true });
+          avatar.src = profile.avatar_url;
+        }
+      }).catch(() => {});
+
+      status.textContent = '正在读取 GitHub 公开项目…';
+      getPublicData(`${apiUrl}/repos?type=owner&sort=pushed&per_page=100`).then(repos => {
+        const projects = repos.filter(repo => !repo.archived && !repo.fork &&
+          repo.name.toLowerCase() !== `${username.toLowerCase()}.github.io` &&
+          repo.name.toLowerCase() !== username.toLowerCase()).slice(0, 6);
+        projects.forEach(repo => addProject(repo, githubUrl));
+        status.hidden = projects.length > 0;
+        if (projects.length === 0) status.textContent = '暂无可展示的公开项目。';
+      }).catch(() => {
+        status.textContent = '暂时无法加载项目。可以通过「全部仓库」在 GitHub 查看。';
+      });
+    }
+  </script>
+</body>
+</html>
