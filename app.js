@@ -2,35 +2,13 @@
   const OWNER = 'yonghannnn';
   const CONTACT_EMAIL = 'sakuraaaaaa0406@gmail.com';
 
-  // 关联站点配置：后续新增网站只需在这里追加一项即可自动排版展示
-  const LINKED_SITES = [
-    {
-      id: 'cluster',
-      url: 'https://probe.sakuraluv.me',
-      domain: 'probe.sakuraluv.me',
-      icon: 'server',
-      badge: 'CLUSTER',
-      live: true,
-      zh: {
-        title: '服务器集群',
-        description: '自建服务器集群监控探针，实时查看多节点在线状态、系统负载与网络延迟。',
-        cta: '进入集群探针'
-      },
-      en: {
-        title: 'Server Cluster',
-        description: 'Self-hosted server cluster probe for real-time node availability, status telemetry, and infrastructure monitoring.',
-        cta: 'Open Cluster Probe'
-      }
-    }
-  ];
-
   const I18N = {
     zh: {
       pageTitle: 'Yonghan Li · 个人主页',
       'nav.about': '关于',
+      'nav.education': '教育',
       'nav.research': '研究',
       'nav.projects': '项目',
-      'nav.sites': '站点',
       'nav.connect': '联系',
       'hero.badge': '哈尔滨工业大学 · 仪器专业本硕 · 超声无损检测',
       'hero.greeting': '你好，我是',
@@ -80,13 +58,6 @@
       'projects.title': '公开项目与仓库',
       'projects.all': '查看全部仓库',
       'projects.subtitle': '项目列表自动同步自 GitHub 公开仓库；每当有新的开源项目发布，这里也会同步展示。',
-      'sites.title': '关联站点与服务',
-      'sites.subtitle': '这里汇总了我搭建与维护的个人站点与基础设施入口，点击卡片可直接访问。',
-      'sites.visualHead': 'INFRASTRUCTURE // PROBE',
-      'sites.visualStatus': 'MONITORING',
-      'sites.node1': 'CLUSTER GATEWAY',
-      'sites.node2': 'TELEMETRY PROBE',
-      'sites.node3': 'NODE STATUS',
       'connect.title': '欢迎交流与合作',
       'connect.desc': '如果你对超声无损检测、仪器专业学习或我在 GitHub 上的公开项目感兴趣，欢迎直接通过邮件或 GitHub 与我联系。',
       'connect.email': '发送邮件',
@@ -114,9 +85,9 @@
     en: {
       pageTitle: 'Yonghan Li · Homepage',
       'nav.about': 'About',
+      'nav.education': 'Education',
       'nav.research': 'Research',
       'nav.projects': 'Projects',
-      'nav.sites': 'Sites',
       'nav.connect': 'Connect',
       'hero.badge': 'Harbin Institute of Technology · Instrumentation · Ultrasonic NDT',
       'hero.greeting': "Hi, I'm",
@@ -166,13 +137,6 @@
       'projects.title': 'Projects & Repositories',
       'projects.all': 'All Repositories',
       'projects.subtitle': 'Synced automatically from my public GitHub repositories—new open-source projects will appear here as they are published.',
-      'sites.title': 'Sites & Services',
-      'sites.subtitle': 'Personal web services and self-hosted infrastructure portals maintained by me.',
-      'sites.visualHead': 'INFRASTRUCTURE // PROBE',
-      'sites.visualStatus': 'MONITORING',
-      'sites.node1': 'CLUSTER GATEWAY',
-      'sites.node2': 'TELEMETRY PROBE',
-      'sites.node3': 'NODE STATUS',
       'connect.title': "Let's Connect",
       'connect.desc': 'Interested in Ultrasonic NDT, instrumentation engineering, or what I build on GitHub? Feel free to reach out via email or visit my GitHub profile.',
       'connect.email': 'Send Email',
@@ -263,7 +227,6 @@
     } catch (_) {}
 
     renderProjects(cachedRepos);
-    renderSites();
     updateLatestPushDisplay();
   }
 
@@ -303,30 +266,6 @@
       const p = document.createElementNS(svgNS, 'path');
       p.setAttribute('d', 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z');
       svg.appendChild(p);
-    } else if (type === 'server') {
-      const r1 = document.createElementNS(svgNS, 'rect');
-      r1.setAttribute('x', '3');
-      r1.setAttribute('y', '4');
-      r1.setAttribute('width', '18');
-      r1.setAttribute('height', '6');
-      r1.setAttribute('rx', '1.8');
-      const r2 = document.createElementNS(svgNS, 'rect');
-      r2.setAttribute('x', '3');
-      r2.setAttribute('y', '14');
-      r2.setAttribute('width', '18');
-      r2.setAttribute('height', '6');
-      r2.setAttribute('rx', '1.8');
-      const c1 = document.createElementNS(svgNS, 'circle');
-      c1.setAttribute('cx', '7');
-      c1.setAttribute('cy', '7');
-      c1.setAttribute('r', '0.8');
-      c1.setAttribute('fill', 'currentColor');
-      const c2 = document.createElementNS(svgNS, 'circle');
-      c2.setAttribute('cx', '7');
-      c2.setAttribute('cy', '17');
-      c2.setAttribute('r', '0.8');
-      c2.setAttribute('fill', 'currentColor');
-      svg.append(r1, r2, c1, c2);
     } else if (type === 'globe') {
       const c = document.createElementNS(svgNS, 'circle');
       c.setAttribute('cx', '12');
@@ -492,141 +431,6 @@
         })
       );
     }
-  }
-
-  function renderSites() {
-    const grid = document.getElementById('sites-grid');
-    if (!grid) return;
-    grid.innerHTML = '';
-
-    const isSingle = LINKED_SITES.length === 1;
-    grid.classList.toggle('is-single', isSingle);
-
-    LINKED_SITES.forEach((site) => {
-      const copy = site[currentLang] || site.zh;
-      const li = document.createElement('li');
-      li.className = 'site-card spotlight-card';
-
-      const main = document.createElement('div');
-      main.className = 'site-card-main';
-
-      const top = document.createElement('div');
-      top.className = 'site-card-top';
-
-      const idWrap = document.createElement('div');
-      idWrap.className = 'site-card-id';
-
-      const iconWrap = document.createElement('div');
-      iconWrap.className = 'site-icon';
-      iconWrap.appendChild(createSvgIcon(site.icon || 'globe'));
-
-      const titleGroup = document.createElement('div');
-      const h3 = document.createElement('h3');
-      h3.className = 'site-title';
-      const titleLink = document.createElement('a');
-      titleLink.href = site.url;
-      titleLink.target = '_blank';
-      titleLink.rel = 'noopener noreferrer';
-      titleLink.textContent = copy.title;
-      h3.appendChild(titleLink);
-
-      const domain = document.createElement('div');
-      domain.className = 'site-domain mono';
-      domain.textContent = site.domain;
-
-      titleGroup.append(h3, domain);
-      idWrap.append(iconWrap, titleGroup);
-      top.appendChild(idWrap);
-
-      if (site.badge) {
-        const pill = document.createElement('span');
-        pill.className = `project-pill${site.live ? ' is-live' : ''}`;
-        pill.textContent = site.badge;
-        top.appendChild(pill);
-      }
-
-      const desc = document.createElement('p');
-      desc.className = 'site-desc';
-      desc.textContent = copy.description;
-
-      const foot = document.createElement('div');
-      foot.className = 'site-card-foot';
-
-      if (isSingle) {
-        const cta = document.createElement('a');
-        cta.className = 'btn btn-primary';
-        cta.href = site.url;
-        cta.target = '_blank';
-        cta.rel = 'noopener noreferrer';
-        cta.textContent = `${copy.cta} ↗`;
-        foot.appendChild(cta);
-      } else {
-        const domainFoot = document.createElement('span');
-        domainFoot.className = 'mono';
-        domainFoot.style.fontSize = '0.8rem';
-        domainFoot.style.color = 'var(--ink-muted)';
-        domainFoot.textContent = site.domain;
-
-        const arrow = document.createElement('a');
-        arrow.className = 'project-link-arrow';
-        arrow.href = site.url;
-        arrow.target = '_blank';
-        arrow.rel = 'noopener noreferrer';
-        arrow.textContent = `${copy.cta} ↗`;
-        foot.append(domainFoot, arrow);
-      }
-
-      main.append(top, desc, foot);
-      li.appendChild(main);
-
-      if (isSingle) {
-        const visual = document.createElement('div');
-        visual.className = 'site-visual';
-        visual.setAttribute('aria-hidden', 'true');
-
-        const vHead = document.createElement('div');
-        vHead.className = 'site-visual-head mono';
-        const vTitle = document.createElement('span');
-        vTitle.textContent = t('sites.visualHead');
-        const vStatus = document.createElement('span');
-        vStatus.style.color = 'var(--emerald)';
-        vStatus.textContent = t('sites.visualStatus');
-        vHead.append(vTitle, vStatus);
-
-        const nodes = document.createElement('div');
-        nodes.className = 'cluster-nodes';
-        [
-          { label: t('sites.node1'), width: '78%' },
-          { label: t('sites.node2'), width: '64%' },
-          { label: t('sites.node3'), width: '88%' }
-        ].forEach(({ label, width }) => {
-          const row = document.createElement('div');
-          row.className = 'cluster-node mono';
-          const left = document.createElement('span');
-          left.className = 'cluster-node-left';
-          const led = document.createElement('span');
-          led.className = 'cluster-led';
-          const text = document.createElement('span');
-          text.textContent = label;
-          left.append(led, text);
-
-          const bar = document.createElement('span');
-          bar.className = 'cluster-bar';
-          const fill = document.createElement('span');
-          fill.style.width = width;
-          bar.appendChild(fill);
-
-          row.append(left, bar);
-          nodes.appendChild(row);
-        });
-
-        visual.append(vHead, nodes);
-        li.appendChild(visual);
-      }
-
-      attachSpotlight(li);
-      grid.appendChild(li);
-    });
   }
 
   function attachSpotlight(el) {
