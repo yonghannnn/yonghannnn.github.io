@@ -1,37 +1,41 @@
 (() => {
   const OWNER = 'yonghannnn';
-  const SITE_URL = 'https://yonghannnn.github.io/';
+  const CONTACT_EMAIL = 'sakuraaaaaa0406@gmail.com';
 
   const I18N = {
     zh: {
       pageTitle: 'Yonghan Li · 个人主页',
       'nav.about': '关于',
       'nav.education': '教育',
+      'nav.research': '研究',
       'nav.projects': '项目',
       'nav.connect': '联系',
-      'hero.badge': '哈尔滨工业大学 · 仪器专业本硕在读',
+      'hero.badge': '哈尔滨工业大学 · 仪器专业本硕 · 超声无损检测',
       'hero.greeting': '你好，我是',
-      'hero.lead': '就读于哈尔滨工业大学仪器专业（本硕），预计 2029 年毕业。这里用来记录我的学习轨迹、工程探索与公开代码项目。',
+      'hero.lead': '就读于哈尔滨工业大学仪器专业（本硕），预计 2029 年毕业，研究方向为超声无损检测（Ultrasonic NDT）。这里用来记录我的学习轨迹、工程探索与公开代码项目。',
       'hero.ctaProjects': '浏览公开项目',
-      'hero.ctaGithub': '访问 GitHub',
+      'hero.ctaEmail': '邮件联系',
+      'hero.ctaGithub': 'GitHub',
       'hero.metaSchool': '哈尔滨工业大学 (HIT)',
-      'hero.metaLocation': '中国 · China',
+      'hero.metaResearch': '超声无损检测',
       'hero.metaGrad': '预计 2029 毕业',
       'card.role': '仪器专业 · 本硕在读',
       'card.labelInst': 'INSTITUTION',
       'card.valInst': '哈尔滨工业大学',
       'card.labelProgram': 'PROGRAM',
       'card.valProgram': '仪器专业 · 本硕',
+      'card.labelResearch': 'RESEARCH',
+      'card.valResearch': '超声无损检测',
       'card.labelGrad': 'EXPECTED',
       'card.valGrad': '2029',
-      'overview.title': '关于与教育背景',
+      'overview.title': '关于、教育与研究',
       'about.kicker': '关于我',
-      'about.heading': '专注仪器科学，持续打磨工程与代码能力',
-      'about.body': '你好，我是 Yonghan Li，目前就读于哈尔滨工业大学仪器专业（本硕），预计 2029 年毕业。我希望通过这个主页持续记录自己的课程学习、实验探索与个人项目，并将有价值的代码公开分享在这里。',
+      'about.heading': '聚焦超声无损检测，持续打磨仪器与代码能力',
+      'about.body': '你好，我是 Yonghan Li，目前就读于哈尔滨工业大学仪器专业（本硕），预计 2029 年毕业，研究方向为超声无损检测（Ultrasonic NDT）。我希望通过这个主页持续记录自己的课程学习、实验探索与个人项目，并将有价值的代码公开分享在这里。',
+      'about.tag0': '超声无损检测',
       'about.tag1': '哈尔滨工业大学',
       'about.tag2': '仪器专业（本硕）',
       'about.tag3': 'Class of 2029',
-      'about.tag4': '开源与项目记录',
       'edu.kicker': '教育背景',
       'edu.school': '哈尔滨工业大学',
       'edu.degree': '仪器专业 · 本硕在读',
@@ -39,35 +43,35 @@
       'edu.year': '预计 2029 毕业',
       'edu.stage1': '专业基础与工程实践',
       'edu.stage2': '2029',
-      'focus.kicker': '主页内容',
-      'focus.item1Title': '学习与沉淀',
-      'focus.item1Desc': '整理仪器专业学习笔记、工具方法与阶段性复盘。',
-      'focus.item2Title': '工程与项目',
-      'focus.item2Desc': '记录从想法到实现的完整过程，保持清晰可复现。',
-      'focus.item3Title': '公开代码',
-      'focus.item3Desc': '通过 GitHub 分享公开仓库，欢迎交流与指正。',
+      'research.kicker': '研究方向',
+      'research.title': '超声无损检测',
+      'research.subtitle': 'Ultrasonic Nondestructive Testing',
+      'research.desc': '围绕超声无损检测开展学习与实践，探索精密检测方法、声学信号特征分析以及相关的仪器与软件工程实现。',
       'gh.kicker': 'GitHub 动态概览',
       'gh.live': 'LIVE API',
       'gh.repos': '公开仓库',
       'gh.followers': '关注者',
       'gh.following': '正在关注',
+      'gh.domainLabel': 'PAGES',
+      'gh.updatedLabel': 'LATEST PUSH',
       'gh.visit': '前往主页',
       'projects.title': '公开项目与仓库',
       'projects.all': '查看全部仓库',
       'projects.subtitle': '项目列表自动同步自 GitHub 公开仓库；每当有新的开源项目发布，这里也会同步展示。',
-      'connect.title': '欢迎交流与同行',
-      'connect.desc': '如果你对仪器专业学习、工程实践或我在 GitHub 上的公开项目感兴趣，欢迎随时访问我的 GitHub 主页或收藏本页面。',
+      'connect.title': '欢迎交流与合作',
+      'connect.desc': '如果你对超声无损检测、仪器专业学习或我在 GitHub 上的公开项目感兴趣，欢迎直接通过邮件或 GitHub 与我联系。',
+      'connect.email': '发送邮件',
       'connect.github': '访问 GitHub 主页',
-      'connect.copy': '复制主页链接',
-      'connect.copied': '已复制链接 ✓',
-      'footer.school': '哈尔滨工业大学 · 仪器专业',
+      'connect.copyEmail': '复制邮箱',
+      'connect.copiedEmail': '已复制 ✓',
+      'footer.school': '哈尔滨工业大学 · 超声无损检测',
       'footer.top': '回到顶部',
       siteRepoDesc: '本个人学术与工程主页源代码，支持浅色 / 深色主题切换、中英双语展示，并自动同步 GitHub 公开仓库。',
       siteRepoBadge: 'ONLINE',
       siteRepoLink: '查看仓库 ↗',
       upcomingTitle: '更多公开项目整理中',
       upcomingBadge: 'UPCOMING',
-      upcomingDesc: '后续课程实验、仪器专业相关工具与个人代码仓库公开到 GitHub 后，会自动同步展示在这里。',
+      upcomingDesc: '后续超声无损检测实验工具、仪器专业相关代码与开源仓库公开到 GitHub 后，会自动同步展示在这里。',
       upcomingMeta: '自动同步自 @yonghannnn',
       upcomingLink: '关注 GitHub ↗',
       noRepoDesc: '公开托管于 GitHub 的开源仓库，点击查看完整代码与说明。',
@@ -82,31 +86,35 @@
       pageTitle: 'Yonghan Li · Homepage',
       'nav.about': 'About',
       'nav.education': 'Education',
+      'nav.research': 'Research',
       'nav.projects': 'Projects',
       'nav.connect': 'Connect',
-      'hero.badge': 'Harbin Institute of Technology · Instrumentation (B.S.–M.S.)',
+      'hero.badge': 'Harbin Institute of Technology · Instrumentation · Ultrasonic NDT',
       'hero.greeting': "Hi, I'm",
-      'hero.lead': 'A B.S.–M.S. student in Instrumentation at Harbin Institute of Technology, expected to graduate in 2029. I use this space to document my learning, engineering projects, and public code.',
+      'hero.lead': 'A B.S.–M.S. student in Instrumentation at Harbin Institute of Technology (expected 2029), focusing on Ultrasonic Nondestructive Testing (NDT). This space documents my learning, engineering work, and public code.',
       'hero.ctaProjects': 'Explore Projects',
-      'hero.ctaGithub': 'GitHub Profile',
+      'hero.ctaEmail': 'Email Me',
+      'hero.ctaGithub': 'GitHub',
       'hero.metaSchool': 'Harbin Institute of Technology',
-      'hero.metaLocation': 'China',
+      'hero.metaResearch': 'Ultrasonic NDT',
       'hero.metaGrad': 'Expected 2029',
       'card.role': 'Instrumentation · B.S.–M.S. Student',
       'card.labelInst': 'INSTITUTION',
       'card.valInst': 'Harbin Institute of Technology',
       'card.labelProgram': 'PROGRAM',
       'card.valProgram': 'Instrumentation (B.S.–M.S.)',
+      'card.labelResearch': 'RESEARCH',
+      'card.valResearch': 'Ultrasonic NDT',
       'card.labelGrad': 'EXPECTED',
       'card.valGrad': '2029',
-      'overview.title': 'About & Education',
+      'overview.title': 'About, Education & Research',
       'about.kicker': 'About Me',
-      'about.heading': 'Building a solid foundation in instrumentation & code',
-      'about.body': "Hello! I'm Yonghan Li, currently pursuing a combined B.S.–M.S. degree in Instrumentation at Harbin Institute of Technology (expected 2029). This homepage serves as a living archive for my study notes, engineering work, and open-source repositories.",
+      'about.heading': 'Focused on Ultrasonic NDT, instrumentation & code',
+      'about.body': "Hello! I'm Yonghan Li, pursuing a combined B.S.–M.S. degree in Instrumentation at Harbin Institute of Technology (expected 2029), with a research focus on Ultrasonic Nondestructive Testing (NDT). This homepage archives my study notes, engineering work, and open-source repositories.",
+      'about.tag0': 'Ultrasonic NDT',
       'about.tag1': 'HIT',
       'about.tag2': 'Instrumentation (B.S.–M.S.)',
       'about.tag3': 'Class of 2029',
-      'about.tag4': 'Open Source & Notes',
       'edu.kicker': 'Education',
       'edu.school': 'Harbin Institute of Technology',
       'edu.degree': 'Instrumentation · B.S.–M.S. Program',
@@ -114,35 +122,35 @@
       'edu.year': 'Expected 2029',
       'edu.stage1': 'Core Studies & Engineering Practice',
       'edu.stage2': '2029',
-      'focus.kicker': 'What I Share',
-      'focus.item1Title': 'Study & Notes',
-      'focus.item1Desc': 'Structured takeaways, methods, and reflections from coursework.',
-      'focus.item2Title': 'Engineering Projects',
-      'focus.item2Desc': 'Hands-on experiments and builds documented cleanly from start to finish.',
-      'focus.item3Title': 'Public Code',
-      'focus.item3Desc': 'Open repositories hosted on GitHub—feedback and discussion are welcome.',
+      'research.kicker': 'Research Focus',
+      'research.title': 'Ultrasonic Nondestructive Testing',
+      'research.subtitle': 'Precision Instrumentation · Acoustic Evaluation',
+      'research.desc': 'Studying ultrasonic inspection methodologies, acoustic signal analysis, and precision instrumentation & software implementation for nondestructive evaluation.',
       'gh.kicker': 'GitHub Snapshot',
       'gh.live': 'LIVE API',
       'gh.repos': 'Public Repos',
       'gh.followers': 'Followers',
       'gh.following': 'Following',
+      'gh.domainLabel': 'PAGES',
+      'gh.updatedLabel': 'LATEST PUSH',
       'gh.visit': 'View Profile',
       'projects.title': 'Projects & Repositories',
       'projects.all': 'All Repositories',
       'projects.subtitle': 'Synced automatically from my public GitHub repositories—new open-source projects will appear here as they are published.',
       'connect.title': "Let's Connect",
-      'connect.desc': "Interested in instrumentation, engineering projects, or what I'm building on GitHub? Feel free to explore my profile or bookmark this page.",
+      'connect.desc': 'Interested in Ultrasonic NDT, instrumentation engineering, or what I build on GitHub? Feel free to reach out via email or visit my GitHub profile.',
+      'connect.email': 'Send Email',
       'connect.github': 'Visit GitHub Profile',
-      'connect.copy': 'Copy Homepage URL',
-      'connect.copied': 'URL Copied ✓',
-      'footer.school': 'Harbin Institute of Technology · Instrumentation',
+      'connect.copyEmail': 'Copy Email',
+      'connect.copiedEmail': 'Copied ✓',
+      'footer.school': 'Harbin Institute of Technology · Ultrasonic NDT',
       'footer.top': 'Back to top',
       siteRepoDesc: 'Source code for this personal academic & engineering homepage, featuring light/dark themes, bilingual support, and live GitHub sync.',
       siteRepoBadge: 'ONLINE',
       siteRepoLink: 'View Repo ↗',
       upcomingTitle: 'More Projects in Progress',
       upcomingBadge: 'UPCOMING',
-      upcomingDesc: 'Upcoming coursework tools, instrumentation builds, and open-source repositories published on GitHub will automatically appear here.',
+      upcomingDesc: 'Upcoming Ultrasonic NDT experiments, instrumentation tools, and open-source repositories published on GitHub will automatically appear here.',
       upcomingMeta: 'Auto-synced from @yonghannnn',
       upcomingLink: 'Follow on GitHub ↗',
       noRepoDesc: 'Public repository hosted on GitHub. Open to view source code and documentation.',
@@ -171,6 +179,14 @@
 
   let currentLang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
   let cachedRepos = null;
+  let latestPushIso = '';
+
+  function updateLatestPushDisplay() {
+    const updatedEl = document.getElementById('stat-updated');
+    if (updatedEl && latestPushIso) {
+      updatedEl.textContent = formatDate(latestPushIso) || '—';
+    }
+  }
 
   function t(key) {
     return I18N[currentLang][key] || I18N.zh[key] || key;
@@ -211,6 +227,7 @@
     } catch (_) {}
 
     renderProjects(cachedRepos);
+    updateLatestPushDisplay();
   }
 
   function applyTheme(theme) {
@@ -471,6 +488,10 @@
 
       if (reposRes.ok) {
         cachedRepos = await reposRes.json();
+        if (Array.isArray(cachedRepos) && cachedRepos.length > 0) {
+          latestPushIso = cachedRepos[0].pushed_at || cachedRepos[0].updated_at || '';
+          updateLatestPushDisplay();
+        }
         renderProjects(cachedRepos);
       }
     } catch (_) {
@@ -569,23 +590,23 @@
       });
     }
 
-    const copyBtn = document.getElementById('copy-url-btn');
-    const copyLabel = document.getElementById('copy-url-label');
-    if (copyBtn && copyLabel) {
-      copyBtn.addEventListener('click', async () => {
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyEmailLabel = document.getElementById('copy-email-label');
+    if (copyEmailBtn && copyEmailLabel) {
+      copyEmailBtn.addEventListener('click', async () => {
         try {
-          await navigator.clipboard.writeText(SITE_URL);
+          await navigator.clipboard.writeText(CONTACT_EMAIL);
         } catch (_) {
           const input = document.createElement('input');
-          input.value = SITE_URL;
+          input.value = CONTACT_EMAIL;
           document.body.appendChild(input);
           input.select();
           document.execCommand('copy');
           input.remove();
         }
-        copyLabel.textContent = t('connect.copied');
+        copyEmailLabel.textContent = t('connect.copiedEmail');
         window.setTimeout(() => {
-          copyLabel.textContent = t('connect.copy');
+          copyEmailLabel.textContent = t('connect.copyEmail');
         }, 2000);
       });
     }

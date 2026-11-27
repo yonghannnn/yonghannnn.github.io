@@ -476,6 +476,19 @@ button {
   color: var(--accent);
 }
 
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
 .hero-quickmeta {
   display: flex;
   flex-wrap: wrap;
@@ -649,6 +662,11 @@ button {
   font-weight: 600;
 }
 
+.spec-email {
+  font-size: 0.78rem;
+  word-break: break-all;
+}
+
 .spec-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -763,8 +781,8 @@ button {
 
 .bento-about { grid-column: span 7; }
 .bento-edu { grid-column: span 5; }
-.bento-focus { grid-column: span 6; }
-.bento-github { grid-column: span 6; }
+.bento-research { grid-column: span 7; }
+.bento-github { grid-column: span 5; }
 
 .card-kicker-row {
   display: flex;
@@ -826,6 +844,13 @@ button {
   background: var(--bg-subtle);
   color: var(--ink-secondary);
   border: 1px solid var(--border);
+}
+
+.tag-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-ring);
+  font-weight: 600;
 }
 
 /* Education Card */
@@ -916,46 +941,37 @@ button {
   color: var(--ink-muted);
 }
 
-/* Focus List */
-.focus-list {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 0.15rem;
+/* Research Card & Ultrasonic A-Scan Visual */
+.research-en {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 0.2rem;
 }
 
-.focus-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-}
-
-.focus-dot {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  border-radius: 8px;
+.ascan-box {
+  margin: auto 0 0;
+  padding: 0.85rem 1rem 0.7rem;
+  border-radius: var(--radius-md);
   background: var(--bg-subtle);
   border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+}
+
+.ascan-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  color: var(--accent);
-  margin-top: 0.1rem;
-}
-
-.focus-list strong {
-  display: block;
-  font-size: 0.95rem;
-  font-weight: 650;
-  margin-bottom: 0.12rem;
-}
-
-.focus-list p {
-  font-size: 0.88rem;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
-  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.ascan-svg {
+  display: block;
+  width: 100%;
+  height: 70px;
 }
 
 /* GitHub Telemetry Card */
@@ -1007,6 +1023,35 @@ button {
 .stat-label {
   font-size: 0.8rem;
   color: var(--ink-muted);
+}
+
+.gh-telemetry {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.gh-telemetry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+}
+
+.gh-telemetry-row dt {
+  color: var(--ink-muted);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.gh-telemetry-row dd {
+  color: var(--ink-secondary);
+  font-weight: 500;
+  text-align: right;
 }
 
 .gh-footer {
@@ -1209,6 +1254,53 @@ button {
   color: var(--ink-secondary);
 }
 
+.email-strip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  margin-top: 1.15rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.95rem;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+
+.email-address {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.email-copy-chip {
+  padding: 0.32rem 0.75rem;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.email-copy-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.footer-mail {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  transition: color 0.2s var(--ease);
+}
+
+.footer-mail:hover {
+  color: var(--accent);
+}
+
 .connect-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1295,7 +1387,7 @@ button {
 
   .bento-about,
   .bento-edu,
-  .bento-focus,
+  .bento-research,
   .bento-github {
     grid-column: span 12;
   }
@@ -1345,6 +1437,10 @@ button {
   .footer-right {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .footer-mail {
+    display: none;
   }
 }
 
