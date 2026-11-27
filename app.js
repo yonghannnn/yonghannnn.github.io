@@ -1,0 +1,605 @@
+(() => {
+  const OWNER = 'yonghannnn';
+  const SITE_URL = 'https://yonghannnn.github.io/';
+
+  const I18N = {
+    zh: {
+      pageTitle: 'Yonghan Li · 个人主页',
+      'nav.about': '关于',
+      'nav.education': '教育',
+      'nav.projects': '项目',
+      'nav.connect': '联系',
+      'hero.badge': '哈尔滨工业大学 · 仪器专业本硕在读',
+      'hero.greeting': '你好，我是',
+      'hero.lead': '就读于哈尔滨工业大学仪器专业（本硕），预计 2029 年毕业。这里用来记录我的学习轨迹、工程探索与公开代码项目。',
+      'hero.ctaProjects': '浏览公开项目',
+      'hero.ctaGithub': '访问 GitHub',
+      'hero.metaSchool': '哈尔滨工业大学 (HIT)',
+      'hero.metaLocation': '中国 · China',
+      'hero.metaGrad': '预计 2029 毕业',
+      'card.role': '仪器专业 · 本硕在读',
+      'card.labelInst': 'INSTITUTION',
+      'card.valInst': '哈尔滨工业大学',
+      'card.labelProgram': 'PROGRAM',
+      'card.valProgram': '仪器专业 · 本硕',
+      'card.labelGrad': 'EXPECTED',
+      'card.valGrad': '2029',
+      'overview.title': '关于与教育背景',
+      'about.kicker': '关于我',
+      'about.heading': '专注仪器科学，持续打磨工程与代码能力',
+      'about.body': '你好，我是 Yonghan Li，目前就读于哈尔滨工业大学仪器专业（本硕），预计 2029 年毕业。我希望通过这个主页持续记录自己的课程学习、实验探索与个人项目，并将有价值的代码公开分享在这里。',
+      'about.tag1': '哈尔滨工业大学',
+      'about.tag2': '仪器专业（本硕）',
+      'about.tag3': 'Class of 2029',
+      'about.tag4': '开源与项目记录',
+      'edu.kicker': '教育背景',
+      'edu.school': '哈尔滨工业大学',
+      'edu.degree': '仪器专业 · 本硕在读',
+      'edu.status': '在读 · In Progress',
+      'edu.year': '预计 2029 毕业',
+      'edu.stage1': '专业基础与工程实践',
+      'edu.stage2': '2029',
+      'focus.kicker': '主页内容',
+      'focus.item1Title': '学习与沉淀',
+      'focus.item1Desc': '整理仪器专业学习笔记、工具方法与阶段性复盘。',
+      'focus.item2Title': '工程与项目',
+      'focus.item2Desc': '记录从想法到实现的完整过程，保持清晰可复现。',
+      'focus.item3Title': '公开代码',
+      'focus.item3Desc': '通过 GitHub 分享公开仓库，欢迎交流与指正。',
+      'gh.kicker': 'GitHub 动态概览',
+      'gh.live': 'LIVE API',
+      'gh.repos': '公开仓库',
+      'gh.followers': '关注者',
+      'gh.following': '正在关注',
+      'gh.visit': '前往主页',
+      'projects.title': '公开项目与仓库',
+      'projects.all': '查看全部仓库',
+      'projects.subtitle': '项目列表自动同步自 GitHub 公开仓库；每当有新的开源项目发布，这里也会同步展示。',
+      'connect.title': '欢迎交流与同行',
+      'connect.desc': '如果你对仪器专业学习、工程实践或我在 GitHub 上的公开项目感兴趣，欢迎随时访问我的 GitHub 主页或收藏本页面。',
+      'connect.github': '访问 GitHub 主页',
+      'connect.copy': '复制主页链接',
+      'connect.copied': '已复制链接 ✓',
+      'footer.school': '哈尔滨工业大学 · 仪器专业',
+      'footer.top': '回到顶部',
+      siteRepoDesc: '本个人学术与工程主页源代码，支持浅色 / 深色主题切换、中英双语展示，并自动同步 GitHub 公开仓库。',
+      siteRepoBadge: 'ONLINE',
+      siteRepoLink: '查看仓库 ↗',
+      upcomingTitle: '更多公开项目整理中',
+      upcomingBadge: 'UPCOMING',
+      upcomingDesc: '后续课程实验、仪器专业相关工具与个人代码仓库公开到 GitHub 后，会自动同步展示在这里。',
+      upcomingMeta: '自动同步自 @yonghannnn',
+      upcomingLink: '关注 GitHub ↗',
+      noRepoDesc: '公开托管于 GitHub 的开源仓库，点击查看完整代码与说明。',
+      updatedPrefix: '更新于 ',
+      'aria.nav': '主导航',
+      'aria.lang': '切换语言',
+      'aria.theme': '切换明暗主题',
+      'aria.portrait': 'Yonghan Li 头像',
+      'aria.tags': '关键词'
+    },
+    en: {
+      pageTitle: 'Yonghan Li · Homepage',
+      'nav.about': 'About',
+      'nav.education': 'Education',
+      'nav.projects': 'Projects',
+      'nav.connect': 'Connect',
+      'hero.badge': 'Harbin Institute of Technology · Instrumentation (B.S.–M.S.)',
+      'hero.greeting': "Hi, I'm",
+      'hero.lead': 'A B.S.–M.S. student in Instrumentation at Harbin Institute of Technology, expected to graduate in 2029. I use this space to document my learning, engineering projects, and public code.',
+      'hero.ctaProjects': 'Explore Projects',
+      'hero.ctaGithub': 'GitHub Profile',
+      'hero.metaSchool': 'Harbin Institute of Technology',
+      'hero.metaLocation': 'China',
+      'hero.metaGrad': 'Expected 2029',
+      'card.role': 'Instrumentation · B.S.–M.S. Student',
+      'card.labelInst': 'INSTITUTION',
+      'card.valInst': 'Harbin Institute of Technology',
+      'card.labelProgram': 'PROGRAM',
+      'card.valProgram': 'Instrumentation (B.S.–M.S.)',
+      'card.labelGrad': 'EXPECTED',
+      'card.valGrad': '2029',
+      'overview.title': 'About & Education',
+      'about.kicker': 'About Me',
+      'about.heading': 'Building a solid foundation in instrumentation & code',
+      'about.body': "Hello! I'm Yonghan Li, currently pursuing a combined B.S.–M.S. degree in Instrumentation at Harbin Institute of Technology (expected 2029). This homepage serves as a living archive for my study notes, engineering work, and open-source repositories.",
+      'about.tag1': 'HIT',
+      'about.tag2': 'Instrumentation (B.S.–M.S.)',
+      'about.tag3': 'Class of 2029',
+      'about.tag4': 'Open Source & Notes',
+      'edu.kicker': 'Education',
+      'edu.school': 'Harbin Institute of Technology',
+      'edu.degree': 'Instrumentation · B.S.–M.S. Program',
+      'edu.status': 'In Progress',
+      'edu.year': 'Expected 2029',
+      'edu.stage1': 'Core Studies & Engineering Practice',
+      'edu.stage2': '2029',
+      'focus.kicker': 'What I Share',
+      'focus.item1Title': 'Study & Notes',
+      'focus.item1Desc': 'Structured takeaways, methods, and reflections from coursework.',
+      'focus.item2Title': 'Engineering Projects',
+      'focus.item2Desc': 'Hands-on experiments and builds documented cleanly from start to finish.',
+      'focus.item3Title': 'Public Code',
+      'focus.item3Desc': 'Open repositories hosted on GitHub—feedback and discussion are welcome.',
+      'gh.kicker': 'GitHub Snapshot',
+      'gh.live': 'LIVE API',
+      'gh.repos': 'Public Repos',
+      'gh.followers': 'Followers',
+      'gh.following': 'Following',
+      'gh.visit': 'View Profile',
+      'projects.title': 'Projects & Repositories',
+      'projects.all': 'All Repositories',
+      'projects.subtitle': 'Synced automatically from my public GitHub repositories—new open-source projects will appear here as they are published.',
+      'connect.title': "Let's Connect",
+      'connect.desc': "Interested in instrumentation, engineering projects, or what I'm building on GitHub? Feel free to explore my profile or bookmark this page.",
+      'connect.github': 'Visit GitHub Profile',
+      'connect.copy': 'Copy Homepage URL',
+      'connect.copied': 'URL Copied ✓',
+      'footer.school': 'Harbin Institute of Technology · Instrumentation',
+      'footer.top': 'Back to top',
+      siteRepoDesc: 'Source code for this personal academic & engineering homepage, featuring light/dark themes, bilingual support, and live GitHub sync.',
+      siteRepoBadge: 'ONLINE',
+      siteRepoLink: 'View Repo ↗',
+      upcomingTitle: 'More Projects in Progress',
+      upcomingBadge: 'UPCOMING',
+      upcomingDesc: 'Upcoming coursework tools, instrumentation builds, and open-source repositories published on GitHub will automatically appear here.',
+      upcomingMeta: 'Auto-synced from @yonghannnn',
+      upcomingLink: 'Follow on GitHub ↗',
+      noRepoDesc: 'Public repository hosted on GitHub. Open to view source code and documentation.',
+      updatedPrefix: 'Updated ',
+      'aria.nav': 'Primary navigation',
+      'aria.lang': 'Switch language',
+      'aria.theme': 'Toggle color theme',
+      'aria.portrait': 'Portrait of Yonghan Li',
+      'aria.tags': 'Highlights'
+    }
+  };
+
+  const LANG_COLORS = {
+    HTML: '#e34c26',
+    CSS: '#563d7c',
+    JavaScript: '#f1e05a',
+    TypeScript: '#3178c6',
+    Python: '#3572A5',
+    'C++': '#f34b7d',
+    C: '#555555',
+    MATLAB: '#e16737',
+    Rust: '#dea584',
+    Go: '#00ADD8',
+    Shell: '#89e051'
+  };
+
+  let currentLang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+  let cachedRepos = null;
+
+  function t(key) {
+    return I18N[currentLang][key] || I18N.zh[key] || key;
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'zh';
+    document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
+    document.documentElement.setAttribute('data-lang', currentLang);
+    document.title = t('pageTitle');
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key && I18N[currentLang][key]) {
+        el.textContent = I18N[currentLang][key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key && I18N[currentLang][key]) {
+        el.setAttribute('aria-label', I18N[currentLang][key]);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-alt');
+      if (key && I18N[currentLang][key]) {
+        el.setAttribute('alt', I18N[currentLang][key]);
+      }
+    });
+
+    const langLabel = document.getElementById('lang-label');
+    if (langLabel) langLabel.textContent = currentLang === 'zh' ? 'EN' : '中文';
+
+    try {
+      localStorage.setItem('yh-lang', currentLang);
+    } catch (_) {}
+
+    renderProjects(cachedRepos);
+  }
+
+  function applyTheme(theme) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#080d17' : '#f6f8fb');
+    try {
+      localStorage.setItem('yh-theme', next);
+    } catch (_) {}
+  }
+
+  function formatDate(isoStr) {
+    if (!isoStr) return '';
+    const date = new Date(isoStr);
+    if (Number.isNaN(date.getTime())) return '';
+    return date.toLocaleDateString(currentLang === 'en' ? 'en-US' : 'zh-CN', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  }
+
+  function createSvgIcon(type) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    if (type === 'spark') {
+      const p = document.createElementNS(svgNS, 'path');
+      p.setAttribute('d', 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z');
+      svg.appendChild(p);
+    } else if (type === 'globe') {
+      const c = document.createElementNS(svgNS, 'circle');
+      c.setAttribute('cx', '12');
+      c.setAttribute('cy', '12');
+      c.setAttribute('r', '9');
+      const p1 = document.createElementNS(svgNS, 'path');
+      p1.setAttribute('d', 'M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18');
+      svg.append(c, p1);
+    } else {
+      const p = document.createElementNS(svgNS, 'path');
+      p.setAttribute('d', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z');
+      svg.appendChild(p);
+    }
+    return svg;
+  }
+
+  function buildProjectCard({ title, href, description, language, badge, badgeLive, stars, updatedAt, footerLeft, footerLinkText, iconType, upcoming }) {
+    const li = document.createElement('li');
+    li.className = `project-card spotlight-card${upcoming ? ' is-upcoming' : ''}`;
+
+    const top = document.createElement('div');
+    top.className = 'project-top';
+
+    const iconWrap = document.createElement('div');
+    iconWrap.className = 'project-folder';
+    iconWrap.appendChild(createSvgIcon(iconType || 'folder'));
+    top.appendChild(iconWrap);
+
+    if (badge) {
+      const badges = document.createElement('div');
+      badges.className = 'project-badges';
+      const pill = document.createElement('span');
+      pill.className = `project-pill${badgeLive ? ' is-live' : ''}`;
+      pill.textContent = badge;
+      badges.appendChild(pill);
+      top.appendChild(badges);
+    }
+
+    const h3 = document.createElement('h3');
+    h3.className = 'project-title';
+    if (href) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = title;
+      h3.appendChild(a);
+    } else {
+      h3.textContent = title;
+    }
+
+    const p = document.createElement('p');
+    p.className = 'project-desc';
+    p.textContent = description;
+
+    const meta = document.createElement('div');
+    meta.className = 'project-meta';
+
+    const metaLeft = document.createElement('div');
+    metaLeft.className = 'project-meta-left';
+
+    if (language) {
+      const langWrap = document.createElement('span');
+      langWrap.className = 'lang-dot-wrap';
+      const dot = document.createElement('span');
+      dot.className = 'lang-dot';
+      dot.style.backgroundColor = LANG_COLORS[language] || 'var(--accent)';
+      const label = document.createElement('span');
+      label.textContent = language;
+      langWrap.append(dot, label);
+      metaLeft.appendChild(langWrap);
+    }
+
+    if (typeof stars === 'number' && stars > 0) {
+      const starWrap = document.createElement('span');
+      starWrap.className = 'star-wrap mono';
+      starWrap.textContent = `★ ${stars}`;
+      metaLeft.appendChild(starWrap);
+    }
+
+    if (updatedAt) {
+      const dateSpan = document.createElement('span');
+      dateSpan.textContent = `${t('updatedPrefix')}${formatDate(updatedAt)}`;
+      metaLeft.appendChild(dateSpan);
+    } else if (footerLeft) {
+      const leftSpan = document.createElement('span');
+      leftSpan.textContent = footerLeft;
+      metaLeft.appendChild(leftSpan);
+    }
+
+    meta.appendChild(metaLeft);
+
+    if (href && footerLinkText) {
+      const arrow = document.createElement('a');
+      arrow.className = 'project-link-arrow';
+      arrow.href = href;
+      arrow.target = '_blank';
+      arrow.rel = 'noopener noreferrer';
+      arrow.textContent = footerLinkText;
+      meta.appendChild(arrow);
+    }
+
+    li.append(top, h3, p, meta);
+    attachSpotlight(li);
+    return li;
+  }
+
+  function renderProjects(repos) {
+    const grid = document.getElementById('project-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    const list = Array.isArray(repos) ? repos : [];
+    const featured = list
+      .filter((r) => !r.private && !r.fork && !r.archived && r.name.toLowerCase() !== `${OWNER}.github.io` && r.name.toLowerCase() !== OWNER)
+      .slice(0, 6);
+
+    const siteRepo = list.find((r) => r.name && r.name.toLowerCase() === `${OWNER}.github.io`);
+
+    if (featured.length > 0) {
+      featured.forEach((repo) => {
+        grid.appendChild(
+          buildProjectCard({
+            title: repo.name,
+            href: repo.html_url || `https://github.com/${OWNER}/${encodeURIComponent(repo.name)}`,
+            description: repo.description || t('noRepoDesc'),
+            language: repo.language,
+            badge: repo.language ? repo.language.toUpperCase() : 'PUBLIC',
+            stars: repo.stargazers_count,
+            updatedAt: repo.pushed_at || repo.updated_at,
+            footerLinkText: t('siteRepoLink'),
+            iconType: 'folder'
+          })
+        );
+      });
+    } else {
+      grid.appendChild(
+        buildProjectCard({
+          title: 'yonghannnn.github.io',
+          href: siteRepo?.html_url || `https://github.com/${OWNER}/${OWNER}.github.io`,
+          description: t('siteRepoDesc'),
+          language: siteRepo?.language || 'HTML',
+          badge: t('siteRepoBadge'),
+          badgeLive: true,
+          stars: siteRepo?.stargazers_count || 0,
+          updatedAt: siteRepo?.pushed_at || siteRepo?.updated_at,
+          footerLeft: siteRepo ? '' : 'HTML · CSS · JS',
+          footerLinkText: t('siteRepoLink'),
+          iconType: 'globe'
+        })
+      );
+
+      grid.appendChild(
+        buildProjectCard({
+          title: t('upcomingTitle'),
+          href: `https://github.com/${OWNER}?tab=repositories`,
+          description: t('upcomingDesc'),
+          badge: t('upcomingBadge'),
+          footerLeft: t('upcomingMeta'),
+          footerLinkText: t('upcomingLink'),
+          iconType: 'spark',
+          upcoming: true
+        })
+      );
+    }
+  }
+
+  function attachSpotlight(el) {
+    el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  }
+
+  function initPortrait() {
+    const portrait = document.getElementById('portrait');
+    const fallback = document.getElementById('avatar-fallback');
+    if (!portrait) return;
+
+    const sources = [
+      `https://github.com/${OWNER}.png?size=400`,
+      'https://avatars.githubusercontent.com/u/146714841?v=4'
+    ];
+    let idx = 0;
+
+    portrait.addEventListener('load', () => {
+      portrait.hidden = false;
+      if (fallback) fallback.hidden = true;
+    });
+
+    portrait.addEventListener('error', () => {
+      idx += 1;
+      if (idx < sources.length) {
+        portrait.src = sources[idx];
+      }
+    });
+
+    portrait.src = sources[0];
+  }
+
+  async function syncGitHubData() {
+    const statusEl = document.getElementById('gh-sync-status');
+    try {
+      const [profileRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${OWNER}`, { credentials: 'omit', signal: AbortSignal.timeout(7000) }),
+        fetch(`https://api.github.com/users/${OWNER}/repos?type=owner&sort=pushed&per_page=100`, { credentials: 'omit', signal: AbortSignal.timeout(7000) })
+      ]);
+
+      if (profileRes.ok) {
+        const profile = await profileRes.json();
+        const setNum = (id, value) => {
+          const el = document.getElementById(id);
+          if (el && typeof value === 'number') el.textContent = String(value);
+        };
+        setNum('stat-repos', profile.public_repos);
+        setNum('stat-followers', profile.followers);
+        setNum('stat-following', profile.following);
+      }
+
+      if (reposRes.ok) {
+        cachedRepos = await reposRes.json();
+        renderProjects(cachedRepos);
+      }
+    } catch (_) {
+      if (statusEl) statusEl.textContent = 'CACHED';
+    }
+  }
+
+  function initScrollEffects() {
+    const progress = document.getElementById('scroll-progress');
+    const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
+    const reveals = Array.from(document.querySelectorAll('.reveal'));
+    const targets = navLinks
+      .map((link) => {
+        const href = link.getAttribute('href');
+        const el = href ? document.querySelector(href) : null;
+        return el ? { href, el } : null;
+      })
+      .filter(Boolean);
+
+    const revealInView = () => {
+      const thresholdY = window.innerHeight * 0.96;
+      reveals.forEach((el) => {
+        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= thresholdY) {
+          el.classList.add('is-visible');
+        }
+      });
+    };
+
+    const updateActiveNav = () => {
+      if (window.scrollY < 160) {
+        navLinks.forEach((link) => link.classList.remove('is-active'));
+        return;
+      }
+
+      const probeY = window.innerHeight * 0.34;
+      let activeHref = '';
+      for (const { href, el } of targets) {
+        if (el.getBoundingClientRect().top <= probeY) {
+          activeHref = href;
+        }
+      }
+
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      if (atBottom && targets.length > 0) {
+        activeHref = targets[targets.length - 1].href;
+      }
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
+      });
+    };
+
+    const onScrollOrResize = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      if (progress) progress.style.transform = `scaleX(${ratio})`;
+      revealInView();
+      updateActiveNav();
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    onScrollOrResize();
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.01, rootMargin: '0px 0px -10px 0px' }
+      );
+      reveals.forEach((el) => revealObserver.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+    }
+  }
+
+  function initControls() {
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    const langToggle = document.getElementById('lang-toggle');
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+      });
+    }
+
+    const copyBtn = document.getElementById('copy-url-btn');
+    const copyLabel = document.getElementById('copy-url-label');
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(SITE_URL);
+        } catch (_) {
+          const input = document.createElement('input');
+          input.value = SITE_URL;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          input.remove();
+        }
+        copyLabel.textContent = t('connect.copied');
+        window.setTimeout(() => {
+          copyLabel.textContent = t('connect.copy');
+        }, 2000);
+      });
+    }
+
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    document.querySelectorAll('.spotlight-card').forEach(attachSpotlight);
+  }
+
+  // Boot
+  initControls();
+  applyLanguage(currentLang);
+  initPortrait();
+  initScrollEffects();
+  syncGitHubData();
+})();
