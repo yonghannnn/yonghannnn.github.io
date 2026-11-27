@@ -51,7 +51,7 @@
     .bio { max-width: 39rem; }
     .entry { padding-left: 1rem; border-left: 2px solid var(--line); }
     .entry p { margin-top: .35rem; color: var(--quiet); }
-    .project-list { list-style: none; display: grid; gap: 1rem; margin: 0 0 .85rem; padding: 0; }
+    .project-list { list-style: none; display: grid; gap: 1rem; margin: 0 0 .85rem; padding: 0; overflow-wrap: anywhere; }
     .all-projects { font-size: .925rem; }
     .footer { padding-block: 1.15rem 1.65rem; border-top: 1px solid var(--line); color: var(--quiet); font-size: .925rem; }
 
@@ -102,12 +102,7 @@
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">项目</h2>
-        <ul class="project-list">
-          <li class="entry">
-            <h3><a href="https://github.com/yonghannnn/models">models</a></h3>
-            <p>模型相关代码 · Python</p>
-          </li>
-        </ul>
+        <ul class="project-list" id="public-projects" hidden></ul>
         <a class="all-projects" href="https://github.com/yonghannnn?tab=repositories">查看全部公开仓库</a>
       </section>
     </div>
@@ -126,6 +121,38 @@
       portrait.hidden = false;
     }, { once: true });
     portrait.src = 'https://github.com/yonghannnn.png?size=320';
+
+    async function showPublicProjects() {
+      const owner = 'yonghannnn';
+      const url = `https://api.github.com/users/${owner}/repos?type=owner&sort=pushed&per_page=100`;
+      const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(7000) });
+      if (!response.ok) return;
+
+      const repos = await response.json();
+      const projects = repos.filter(repo => !repo.private && !repo.fork && !repo.archived &&
+        repo.name.toLowerCase() !== `${owner}.github.io` && repo.name.toLowerCase() !== owner).slice(0, 6);
+      const list = document.getElementById('public-projects');
+      for (const { name, description, language } of projects) {
+        const item = document.createElement('li');
+        item.className = 'entry';
+        const heading = document.createElement('h3');
+        const link = document.createElement('a');
+        link.href = `https://github.com/${owner}/${encodeURIComponent(name)}`;
+        link.textContent = name;
+        heading.append(link);
+        item.append(heading);
+        const details = [description, language].filter(Boolean).join(' · ');
+        if (details) {
+          const text = document.createElement('p');
+          text.textContent = details;
+          item.append(text);
+        }
+        list.append(item);
+      }
+      list.hidden = projects.length === 0;
+    }
+
+    showPublicProjects().catch(() => {});
   </script>
 </body>
 </html>
